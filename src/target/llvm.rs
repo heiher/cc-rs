@@ -43,9 +43,15 @@ impl TargetInfo<'_> {
             // would be good to have consistency between rustc and
             // cc-rs.
             //
+            // The rustc mappings for the LoongArch UEFI targets are:
+            // * loongarch64-unknown-uefi -> loongarch64-unknown-uefi
+            //
             // [1]: https://github.com/rust-lang/cc-rs/pull/623
             // [2]: https://github.com/rust-lang/cc-rs/pull/1264
-            return Cow::Owned(format!("{}-unknown-windows-gnu", self.full_arch));
+            return match self.full_arch {
+                "loongarch64" => Cow::Borrowed("loongarch64-unknown-uefi"),
+                arch => Cow::Owned(format!("{arch}-unknown-windows-gnu")),
+            }
         }
 
         // If no version is requested, let's take the triple directly from
